@@ -1,0 +1,40 @@
+import zipfile, os
+
+# Create folder for multi-page website
+folder = "/mnt/data/keziah_multipage_site"
+os.makedirs(folder, exist_ok=True)
+
+# Define pages and content
+pages = {
+    "index.html": "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>Home - Keziah Ezinwa</title></head><body><h1>Generative AI | Nutritionist | Chef | Foodstuffpreneur</h1><p>Welcome to my hub for AI projects, nutrition coaching, chef services, and foodstuff business.</p><a href='shop.html'>Shop Now</a> | <a href='contact.html'>Contact Me</a></body></html>",
+    "about.html": "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>About - Keziah Ezinwa</title></head><body><h1>About Keziah Ezinwa</h1><p>Generative AI creator, nutritionist, chef, and foodstuffpreneur with expertise in health, cooking, and digital content creation.</p></body></html>",
+    "services.html": "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>Services - Keziah Ezinwa</title></head><body><h1>Services</h1><ul><li>Generative AI Projects</li><li>Nutrition Coaching</li><li>Chef Services & Cooking Vlog</li><li>Foodstuff & Healthy Snacks</li></ul></body></html>",
+    "shop.html": "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>Shop - Keziah Ezinwa</title></head><body><h1>Shop Foodstuff & Healthy Snacks</h1><p>Rice, beans, garri, snacks, granola, coconut chips, protein balls, spices, and more.</p></body></html>",
+    "courses.html": "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>Courses - Keziah Ezinwa</title></head><body><h1>Courses</h1><p>Enroll in nutrition and AI courses for practical learning and hands-on projects.</p></body></html>",
+    "blog.html": "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>Blog - Keziah Ezinwa</title></head><body><h1>Blog & Resources</h1><ul><li>Food storage tips</li><li>Healthy snacking tips</li><li>Chef insights</li><li>Nutrition & AI tips</li><li>Meal prep guides</li></ul></body></html>",
+    "contact.html": "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>Contact - Keziah Ezinwa</title></head><body><h1>Contact Me</h1><p>WhatsApp: 08037066292 | Email: hello@keziahezinwa.com</p><form><input type='text' placeholder='Name'><br><input type='email' placeholder='Email'><br><textarea placeholder='Message'></textarea><br><button type='submit'>Send Message</button></form></body></html>"
+}
+
+# Write each page to folder
+for filename, content in pages.items():
+    with open(os.path.join(folder, filename), "w", encoding="utf-8") as f:
+        f.write(content)
+
+# Create vercel.json
+vercel_json = """{
+  "version": 2,
+  "name": "keziah-multipage-site",
+  "builds": [{"src": "*.html","use":"@vercel/static"}],
+  "routes": [{"src": "/(.*)","dest": "/index.html"}]
+}"""
+with open(os.path.join(folder, "vercel.json"), "w", encoding="utf-8") as f:
+    f.write(vercel_json)
+
+# Zip the folder for download
+zip_path = "/mnt/data/keziah_multipage_site_vercel.zip"
+with zipfile.ZipFile(zip_path, "w") as zipf:
+    for root, dirs, files in os.walk(folder):
+        for file in files:
+            zipf.write(os.path.join(root, file), file)
+
+zip_path
